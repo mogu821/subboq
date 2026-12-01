@@ -186,7 +186,11 @@ def main():
         sys.exit("出表失败，看上面的报错。")
     xlsx = os.path.join(cfg["out_dir"], cfg["out_name"])
 
-    # 7 可选导 PDF
+    # 7 刷标准版式（A3 横向、前四行重复标题、页脚页码、零填充黑白线框）
+    if os.path.exists(xlsx):
+        rc, _ = run("刷标准版式", [os.path.join(HERE, "restyle.py"), xlsx, xlsx], logs)
+
+    # 8 可选导 PDF
     if a.pdf and os.path.exists(xlsx):
         t0 = time.time()
         try:

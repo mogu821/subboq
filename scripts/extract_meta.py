@@ -15,6 +15,12 @@ import sys
 TOTAL_HINTS = ("工程项目总造价表", "建设项目总造价", "投标报价汇总表", "单位工程费汇总")
 TOTAL_KEYS = ("合", "计", "总报价", "总造价", "投标报价")
 
+# 项目级"费用汇总表"：常见于陕西/国标清单格式，只有明细行、没有"合计"行
+DETAIL_HINTS = ("工程项目清单费用汇总表", "工程项目清单汇总表",
+                "建设项目费用汇总表", "工程项目费用汇总表")
+# 明细累加时要剔除的项：预留金、暂列金额不属于分包范围
+SKIP_ITEM = ("预留金", "暂列金额")
+
 
 def norm(v):
     return "" if v is None else str(v).replace("\u3000", " ").strip()
@@ -101,6 +107,33 @@ def scan(path):
                     cands.append((v, sn))
         if cands:
             break
+
+    # 兜底：项目级"工程项目清单费用汇总表"往往没有"合计"行，只有
+    # 「序号 | 项目名称 | 金额」明细，此时按明细累加，剔掉预留金/暂列金额
+    if not cands:
+        for sn in names:
+            if not any(h in sn for h in DETAIL_HINTS):
+                continue
+            s = 0.0
+            for r in wb[sn].iter_rows(values_only=True):
+                cells = [norm(c) for c in r]
+                if len(cells) < 3:
+                    continue
+                if not re.fullmatch(r"\d+", cells[0]):
+                    continue
+                nm = cells[1]
+                if any(k in nm for k in SKIP_ITEM):
+                    continue
+                v = None
+                for c in reversed(cells):
+                    v = num(c)
+                    if v:
+                        break
+                if v and v > 0:
+                    s += v
+            if s > 1e5:
+                cands.append((round(s, 2), sn))
+                break
     wb.close()
 
     if cands:

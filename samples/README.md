@@ -16,13 +16,14 @@
 
 版面是 A3 横向、零颜色填充、纯黑白线框、前四行重复标题、页脚「第 N 页 共 M 页」，直接打印装订。
 
-## 复现
+## 怎么用它
+
+这份表是用 `demo-config.json`（11 个标段、总价 25000000）配一份虚构的 `mat.json` 直接跑 `build_workbook.py` + `restyle.py` 出的，没有对应的源报价文件，所以不能靠一条命令重跑出来。
+
+真实项目走一键命令，工程名和合同总价自动读：
 
 ```bash
-python scripts/build_workbook.py samples work
-python scripts/restyle.py samples/示例项目-分包招标工程量清单（演示数据）.xlsx
+python scripts/run_all.py 你的投标报价.xlsx --out ./out
 ```
 
-`samples/demo-config.json` 就是这一版用的配置，`total` 改成你自己的合同总价即可。
-
-真实项目走 `python scripts/run_all.py 你的投标报价.xlsx --out ./out`，工程名和合同总价自动读。
+出表的步骤、列序、版式与这份演示完全一致，差别只在数据来源。

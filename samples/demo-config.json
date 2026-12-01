@@ -607,6 +607,6 @@
    }
   ]
  },
- "out_dir": "C:\\Users\\40229\\AppData\\Local\\Temp\\subboq_demo\\out",
+ "out_dir": "./out",
  "no_price": false
 }

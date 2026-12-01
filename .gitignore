@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行产物（不要提交任何真实项目数据）
+*.xlsx
+*.xls
+*.pdf
+items2.json
+measures.json
+final.json
+mat.json
+config.json
+output/
+work/
+
+# 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

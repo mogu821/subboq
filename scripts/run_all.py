@@ -104,6 +104,8 @@ def main():
         cfg["project_name"] = a.name
     cfg["out_dir"] = os.path.abspath(a.out)
     os.makedirs(cfg["out_dir"], exist_ok=True)
+    if a.total:
+        cfg["total"] = a.total
 
     # 2.5 自动读工程名与合同总价（省掉 probe_total.py 一遍遍翻表）
     if not a.name or not a.total:

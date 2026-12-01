@@ -57,6 +57,16 @@ def main():
 
     W = os.path.abspath(a.work)
     os.makedirs(W, exist_ok=True)
+    # 清掉上一次的中间产物：工作目录是固定的，不清理就会把上一个项目的清单、
+    # 甲供材汇总带进这一次（表现为甲供材金额等于上一个项目的数，净收入变成负数）
+    for _f in ("items2.json", "measures.json", "meta.json", "config.json",
+               "final.json", "mat.json", "人材机汇总.xlsx", "人材机汇总.xls"):
+        _p = os.path.join(W, _f)
+        if os.path.exists(_p):
+            try:
+                os.remove(_p)
+            except OSError:
+                pass
     logs = []
     t_all = time.time()
 

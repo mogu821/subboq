@@ -14,7 +14,8 @@
     --pdf             成品再导一份 PDF（需本机装 Excel）
 
 示例：
-    python run_all.py 报价.xlsx --total 931914916.54 --name 泾河新城荟锦坊二期项目 --out D:\\交付
+    python run_all.py 投标报价.xlsx --out ./out
+    python run_all.py 投标报价.pdf --total 100000000 --name 示例项目 --out ./out
 """
 import argparse
 import json
